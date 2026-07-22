@@ -1,0 +1,12 @@
+{
+  "name": "rocket-actions-app",
+  "version": "1.0.0",
+  "description": "GitHub Actions CI 버전 샘플 앱 (Node.js/Express)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2"
+  }
+}
