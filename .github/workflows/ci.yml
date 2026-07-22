@@ -42,12 +42,15 @@ jobs:
           cache-to: type=gha,mode=max
 
       - name: Update config-repo image tag (GitOps)
+        env:
+          GH_PAT: ${{ secrets.GH_PAT }}
+          RUN_NUM: ${{ github.run_number }}
         run: |
-          git clone https://x-access-token:${{ secrets.GH_PAT }}@github.com/${{ env.CONFIG_REPO }}.git config
+          git clone "https://x-access-token:${GH_PAT}@github.com/${CONFIG_REPO}.git" config
           cd config
-          sed -i "s|tag:.*|tag: \"${{ github.run_number }}\"|" helm-chart/values.yaml
+          sed -i "s|tag:.*|tag: \"${RUN_NUM}\"|" helm-chart/values.yaml
           git config user.email "actions@ci.local"
           git config user.name "github-actions"
           git add helm-chart/values.yaml
-          git commit -m "ci: bump image tag to ${{ github.run_number }}" || echo "변경 없음"
+          git commit -m "ci: bump image tag to ${RUN_NUM}" || echo "no change"
           git push origin main
